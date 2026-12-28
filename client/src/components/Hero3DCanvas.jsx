@@ -144,7 +144,7 @@ export default function Hero3DCanvas({ compact = false }) {
     let frameId;
     const startTime = performance.now();
 
-    const animate = (timestamp) => {
+    const animate = (timestamp = performance.now()) => {
       frameId = requestAnimationFrame(animate);
       const t = (timestamp - startTime) / 1000;
 

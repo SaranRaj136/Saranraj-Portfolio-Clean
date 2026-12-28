@@ -142,11 +142,11 @@ export default function Hero3DCanvas({ compact = false }) {
     window.addEventListener('resize', handleResize);
 
     let frameId;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
-    const animate = () => {
+    const animate = (timestamp) => {
       frameId = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
+      const t = (timestamp - startTime) / 1000;
 
       coreMesh.rotation.y = t * 0.35;
       coreMesh.rotation.x = t * 0.2;
